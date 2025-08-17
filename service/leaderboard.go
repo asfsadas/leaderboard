@@ -203,3 +203,8 @@ func (s *LeaderBoardService) GetPlayerScore(ctx context.Context, playerId string
 
 	return originalScore, nil
 }
+
+// ClearLeaderboard 清空排行榜
+func (s *LeaderBoardService) ClearLeaderboard(ctx context.Context) error {
+	return s.rdb.Del(ctx, s.leaderboardKey).Err()
+}
